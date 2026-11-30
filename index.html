@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AbleCure Medical Center - Surprise Gift</title>
+    <title>Able Cure Medical Center - Surprise Gift</title>
     <style>
         * {
             box-sizing: border-box;
@@ -31,7 +31,7 @@
             border-top: 6px solid #0284c7;
         }
         .brand {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: #0284c7;
             letter-spacing: 0.5px;
@@ -61,7 +61,7 @@
             margin-bottom: 20px;
         }
         .offer-text {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: #0369a1;
             line-height: 1.35;
@@ -87,18 +87,23 @@
         .footer-note {
             font-size: 0.8rem;
             color: #64748b;
-            line-height: 1.4;
+            line-height: 1.45;
+        }
+        .location-note {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <div class="brand">ABLECURE MEDICAL CENTER</div>
-    <div class="subtitle">Healthcare & Diagnostics</div>
+    <div class="brand">ABLE CURE MEDICAL CENTER</div>
+    <div class="subtitle">Mamanippadi Junction, Alamcode, Changaramkulam</div>
 
-    <div class="congrats">🎉 Congratulations!</div>
-    <div class="desc">Here is your surprise gift voucher from AbleCure Medical Center:</div>
+    <div class="congrats">Congratulations!</div>
+    <div class="desc">Here is your surprise gift voucher from Able Cure Medical Center:</div>
 
     <div class="voucher-box">
         <div class="offer-text" id="offerDisplay">Loading your gift...</div>
@@ -107,46 +112,45 @@
     </div>
 
     <div class="footer-note">
-        Take a screenshot of this voucher and show it at the AbleCure Medical Center reception to redeem your offer.
+        Take a screenshot of this voucher and show it at the Able Cure Medical Center reception to redeem your offer.
+    </div>
+    <div class="location-note">
+        Contact: +91 9633036692
     </div>
 </div>
 
 <script>
     const vouchers = [
-        { offer: "Free doctor consultation", code: "AMC-DOCFREE" },
-        { offer: "Free doctor consultation + sugar test", code: "AMC-DOCSUGAR" },
-        { offer: "Free dental check up", code: "AMC-DENTAL" },
-        { offer: "Free doctor consultation + 10% off on HBA1C test", code: "AMC-HBA1C10" },
-        { offer: "Free sugar test", code: "AMC-SUGAR" },
-        { offer: "10% off on lipid profile test", code: "AMC-LIPID10" },
-        { offer: "5% off on lipid profile test", code: "AMC-LIPID5" },
-        { offer: "Free doctor consultation + 10% off on lipid profile test", code: "AMC-DOCLIPID10" },
-        { offer: "Free doctor consultation + 5% off on HBA1C test", code: "AMC-HBA1C5" },
-        { offer: "Free doctor consultation + 5% off on lipid profile test", code: "AMC-DOCLIPID5" },
-        { offer: "10% off on Dermadew facewash", code: "AMC-DERMAFW10" },
-        { offer: "10% off on Dermadew soap", code: "AMC-DERMASOAP10" },
-        { offer: "5% off on Next laboratory tests", code: "AMC-LAB5" },
-        { offer: "10% off on Next laboratory tests", code: "AMC-LAB10" },
-        
-    
-        { offer: "5% off on Next Pharmacy purchase", code: "AMC-PHARM5" },
-       
-        { offer: "10% off on Next Pharmacy purchase", code: "AMC-PHARM10" },
-       
-        { offer: "5% off on Dermadew facewash", code: "AMC-DERMAFW5" },
-        { offer: "5% off on Dermadew soap", code: "AMC-DERMASOAP5" }
+        { offer: "Free doctor consultation", code: "ACMC-DOCFREE" },
+        { offer: "Free doctor consultation + sugar test", code: "ACMC-DOCSUGAR" },
+        { offer: "Free dental check up", code: "ACMC-DENTAL" },
+        { offer: "Free doctor consultation + 10% off on HBA1C test", code: "ACMC-DOCHBA10" },
+        { offer: "Free sugar test", code: "ACMC-SUGARFREE" },
+        { offer: "10% off on lipid profile test", code: "ACMC-LIPID10" },
+        { offer: "5% off on lipid profile test", code: "ACMC-LIPID5" },
+        { offer: "Free doctor consultation + 10% off on lipid profile test", code: "ACMC-DOCLIP10" },
+        { offer: "Free doctor consultation + 5% off on HBA1C test", code: "ACMC-DOCHBA5" },
+        { offer: "Free doctor consultation + 5% off on lipid profile test", code: "ACMC-DOCLIP5" },
+        { offer: "10% off on Dermadew facewash", code: "ACMC-DERMAFW10" },
+        { offer: "10% off on Dermadew soap", code: "ACMC-DERMASOAP10" },
+        { offer: "5% off on Next laboratory tests", code: "ACMC-LAB5" },
+        { offer: "10% off on Next laboratory tests", code: "ACMC-LAB10" },
+        { offer: "15% off on Next laboratory tests", code: "ACMC-LAB15" },
+        { offer: "5% off on Next Pharmacy purchase", code: "ACMC-PHARM5" },
+        { offer: "10% off on Next Pharmacy purchase", code: "ACMC-PHARM10" },
+        { offer: "5% off on Dermadew facewash", code: "ACMC-DERMAFW5" },
+        { offer: "5% off on Dermadew soap", code: "ACMC-DERMASOAP5" }
     ];
 
     window.onload = function() {
-        // Check if user already unlocked a voucher on this device so refreshing doesn't reroll
-        let savedIndex = localStorage.getItem('ablecure_mc_voucher_idx');
-        
-        if (savedIndex === null || savedIndex >= vouchers.length) {
+        let savedIndex = localStorage.getItem('able_cure_mc_voucher_idx');
+
+        if (savedIndex === null || Number(savedIndex) < 0 || Number(savedIndex) >= vouchers.length) {
             savedIndex = Math.floor(Math.random() * vouchers.length);
-            localStorage.setItem('ablecure_mc_voucher_idx', savedIndex);
+            localStorage.setItem('able_cure_mc_voucher_idx', savedIndex);
         }
 
-        const selected = vouchers[savedIndex];
+        const selected = vouchers[Number(savedIndex)];
         document.getElementById('offerDisplay').innerText = selected.offer;
         document.getElementById('codeDisplay').innerText = selected.code;
     };
