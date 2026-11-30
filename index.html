@@ -143,14 +143,9 @@
     ];
 
     window.onload = function() {
-        let savedIndex = localStorage.getItem('able_cure_mc_voucher_idx');
+        const randomIndex = Math.floor(Math.random() * vouchers.length);
+        const selected = vouchers[randomIndex];
 
-        if (savedIndex === null || Number(savedIndex) < 0 || Number(savedIndex) >= vouchers.length) {
-            savedIndex = Math.floor(Math.random() * vouchers.length);
-            localStorage.setItem('able_cure_mc_voucher_idx', savedIndex);
-        }
-
-        const selected = vouchers[Number(savedIndex)];
         document.getElementById('offerDisplay').innerText = selected.offer;
         document.getElementById('codeDisplay').innerText = selected.code;
     };
