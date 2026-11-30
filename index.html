@@ -3,428 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exclusive Health Voucher - Able Cure Lab</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono for Promo Codes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
+    <title>Able Cure Lab - Surprise Gift</title>
     <style>
-        /* Custom subtle background pattern & animations */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
-            background-color: #f1f5f9;
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #0f172a;
         }
-
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.4); }
-            50% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); }
+        .card {
+            background: #ffffff;
+            max-width: 400px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.15);
+            padding: 40px 28px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
         }
-
-        .pulse-btn {
-            animation: pulseGlow 2.5s infinite;
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90dog, #0284c7, #38bdf8);
         }
-
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #0284c7;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
         }
-
-        .animate-pop-in {
-            animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .subtitle {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
-
-        /* Print optimization so patients can cleanly print or save as PDF */
-        @media print {
-            body {
-                background: white !important;
-                padding: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .voucher-container {
-                box-shadow: none !important;
-                border: 2px solid #0f766e !important;
-                max-width: 100% !important;
-                margin: 0 auto !important;
-            }
-            .ticket-notch {
-                display: none !important;
-            }
+        .congrats {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+        .voucher-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px dashed #bae6fd;
+            border-radius: 20px;
+            padding: 28px 20px;
+            margin-bottom: 28px;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .offer-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0369a1;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+        .code-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #0284c7;
+            margin-bottom: 8px;
+        }
+        .promo-code {
+            display: inline-block;
+            background: #ffffff;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            font-weight: 800;
+            font-size: 1.25rem;
+            padding: 10px 24px;
+            border-radius: 12px;
+            letter-spacing: 2.5px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+        .footer-note {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 12px;
+        }
+        .location-note {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0284c7;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+<body>
 
-    <!-- Main Voucher Ticket Card -->
-    <main class="voucher-container w-full max-w-md bg-white rounded-3xl shadow-2xl shadow-slate-300/70 overflow-hidden relative border border-slate-100 transition-all duration-300">
-        
-        <!-- Top Brand Header -->
-        <header class="bg-gradient-to-br from-brand-800 via-brand-700 to-teal-600 px-6 pt-7 pb-8 text-white text-center relative overflow-hidden">
-            <!-- Subtle decorative medical cross watermark -->
-            <svg class="w-36 h-36 text-white/5 absolute -right-6 -top-6 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
-            </svg>
+<div class="card">
+    <div class="brand">Able Cure Lab</div>
+    <div class="subtitle">Changaramkulam</div>
 
-            <!-- Brand Logo Badge -->
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 mb-3 shadow-inner">
-                <svg class="w-7 h-7 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
-            </div>
+    <div class="congrats">Congratulations!</div>
+    <div class="desc">Here is your surprise gift voucher from Able Cure Lab:</div>
 
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide uppercase">Able Cure Lab</h1>
-            <p class="text-brand-100 text-xs sm:text-sm font-medium tracking-wider uppercase mt-0.5">Diagnostic &amp; Healthcare Center</p>
-            
-            <!-- Pill Tag -->
-            <div class="mt-4 inline-flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-full text-xs font-medium text-emerald-200 border border-white/10">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Patient Privilege Gift Voucher
-            </div>
-        </header>
-
-        <!-- Upper Ticket Body: Offer Display -->
-        <section class="px-6 pt-7 pb-6 text-center relative">
-            
-            <!-- State 1: Unclaimed / Tap to Reveal -->
-            <div id="unclaimedState" class="py-4">
-                <div class="w-16 h-16 mx-auto bg-brand-50 text-brand-600 rounded-full flex items-center justify-center mb-4 border border-brand-100">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
-                    </svg>
-                </div>
-                <h2 class="text-lg font-bold text-slate-800 mb-1">You Have a Health Reward!</h2>
-                <p class="text-sm text-slate-500 mb-6 max-w-xs mx-auto">Tap the button below to unlock your exclusive diagnostic discount or free test voucher.</p>
-                
-                <button id="revealBtn" onclick="claimVoucher()" class="pulse-btn w-full sm:w-auto px-8 py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-semibold rounded-2xl shadow-lg shadow-brand-600/30 transition-all duration-200 flex items-center justify-center gap-2 mx-auto cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                    </svg>
-                    Tap to Reveal Your Gift
-                </button>
-            </div>
-
-            <!-- State 2: Revealed Offer -->
-            <div id="revealedState" class="hidden animate-pop-in">
-                <p class="text-xs font-semibold uppercase tracking-widest text-emerald-600 mb-2">Congratulations! You Unlocked</p>
-                
-                <div class="bg-gradient-to-b from-brand-50 to-emerald-50/60 border border-brand-200/80 rounded-2xl p-5 shadow-sm">
-                    <h2 id="offerTitle" class="text-xl sm:text-2xl font-extrabold text-brand-900 leading-snug">
-                        <!-- Offer injected via JS -->
-                    </h2>
-                    <p class="text-xs text-brand-700/80 mt-2 font-medium">
-                        Applicable at Able Cure Lab Reception
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Perforated Ticket Divider with Side Notches -->
-        <div class="relative flex items-center justify-between my-1">
-            <!-- Left Cutout Circle -->
-            <div class="ticket-notch w-7 h-7 rounded-full bg-[#f1f5f9] -ml-3.5 border-r border-slate-200/80 shadow-inner"></div>
-            <!-- Dashed Perforation Line -->
-            <div class="flex-1 border-t-2 border-dashed border-slate-200 mx-2"></div>
-            <!-- Right Cutout Circle -->
-            <div class="ticket-notch w-7 h-7 rounded-full bg-[#f1f5f9] -mr-3.5 border-l border-slate-200/80 shadow-inner"></div>
-        </div>
-
-        <!-- Lower Ticket Stub: Promo Code, Validity & Actions -->
-        <section id="ticketStub" class="px-6 pt-5 pb-7 bg-slate-50/60">
-            
-            <!-- Promo Code Box (Hidden until revealed) -->
-            <div id="codeSection" class="hidden animate-pop-in">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Voucher Promo Code</span>
-                    <span id="voucherSerial" class="text-[11px] font-mono text-slate-400">ID: #ACL-0000</span>
-                </div>
-
-                <!-- Code + Copy Button Container -->
-                <div class="flex items-center justify-between bg-white border-2 border-dashed border-brand-300 rounded-xl p-2 pl-4 shadow-sm">
-                    <span id="promoCodeText" class="font-mono text-xl sm:text-2xl font-bold tracking-wider text-slate-800 select-all">
-                        ------
-                    </span>
-                    
-                    <button id="copyBtn" onclick="copyPromoCode()" class="no-print flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
-                        <svg id="copyIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                        </svg>
-                        <span id="copyBtnLabel">Copy</span>
-                    </button>
-                </div>
-
-                <!-- Validity & Terms Row -->
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 bg-white px-3.5 py-2.5 rounded-xl border border-slate-100">
-                    <div class="flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span>Valid until: <strong id="expiryDateText" class="text-slate-700">--</strong></span>
-                    </div>
-                    <span class="text-[11px] text-slate-400">1 per patient</span>
-                </div>
-
-                <!-- Action Buttons: Share on WhatsApp & Print/Save -->
-                <div class="no-print grid grid-cols-2 gap-2.5 mt-4">
-                    <button onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                        </svg>
-                        Save to WhatsApp
-                    </button>
-
-                    <button onclick="window.print()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-                        </svg>
-                        Print / Save PDF
-                    </button>
-                </div>
-            </div>
-
-            <!-- Lab Address Footer -->
-            <footer class="mt-6 pt-4 border-t border-slate-200/70 text-center">
-                <div class="inline-flex items-start justify-center gap-1.5 text-xs text-slate-600 font-medium">
-                    <svg class="w-4 h-4 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span>Mamanippadi Junction, Alamcode, Changaramkulam</span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-1">Show this digital voucher at the billing counter before testing.</p>
-            </footer>
-        </section>
-    </main>
-
-    <!-- Subtle Demo Reset Control (Outside Card) -->
-    <div class="no-print mt-5 text-center">
-        <button onclick="resetDemo()" class="text-[11px] text-slate-400 hover:text-slate-600 underline underline-offset-2 transition-colors cursor-pointer">
-            Reset demo voucher
-        </button>
+    <div class="voucher-box">
+        <div class="offer-text" id="offerDisplay">Loading your gift...</div>
+        <div class="code-label">Your Promo Code</div>
+        <div class="promo-code" id="codeDisplay">---</div>
     </div>
 
-    <!-- Custom Toast Notification (Replaces alert) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-        Copied to clipboard!
+    <div class="footer-note">
+        Take a screenshot of this voucher and show it at the Able Cure Lab reception to redeem your offer.
     </div>
+    <div class="location-note">
+        📞 Contact: 9072111193
+    </div>
+</div>
 
-    <script>
-        // Cleaned-up, deduplicated list of Able Cure Lab offers
-        const OFFERS = [
-            { offer: "10% Off Routine Blood Test", code: "ABLE10" },
-            { offer: "20% Off Full Blood Checkup", code: "FULL20" },
-            { offer: "Free Doctor Consultation + 10% Off Lipid Screening", code: "FREEDIT" },
-            { offer: "15% Off Lipid Profile", code: "LIPID15" },
-            { offer: "Free Doctor Consultation + 10% Off Any Test", code: "FREEDR10" },
-            { offer: "Flat 25% Off on Lab Testing", code: "SAVE25" },
-            { offer: "Free RBS (Blood Sugar) Test", code: "DIABETES25" },
-            { offer: "Free Doctor Consultation", code: "FREEDR" },
-            { offer: "30% Off Liver Function Test (LFT)", code: "LIVER30" },
-            { offer: "10% Off Lipid Test", code: "LIP10" },
-            { offer: "20% Off Kidney Function Test (KFT)", code: "KIDNEY20" },
-            { offer: "15% Off RFT Panel", code: "RFT15" },
-            { offer: "20% Off Next Diagnostic Test", code: "20TEST" },
-            { offer: "25% Off Next Diagnostic Test", code: "25TEST" },
-            { offer: "Free RBS Test Voucher", code: "RBSFREE" }
-        ];
+<script>
+    const vouchers = [
+        { offer: "Free sugar test", code: "ACL-SUGARFREE" },
+        { offer: "10% off on lipid profile test", code: "ACL-LIPID10" },
+        { offer: "5% off on lipid profile test", code: "ACL-LIPID5" },
+        { offer: "10% off on Dermadew facewash", code: "ACL-DERMAFW10" },
+        { offer: "10% off on Dermadew soap", code: "ACL-DERMASOAP10" },
+        { offer: "5% off on laboratory tests", code: "ACL-LAB5" },
+        { offer: "10% off on laboratory tests", code: "ACL-LAB10" },
+        { offer: "15% off on laboratory tests", code: "ACL-LAB15" },
+        { offer: "5% off on Pharmacy purchase", code: "ACL-PHARM5" },
+        { offer: "10% off on Pharmacy purchase", code: "ACL-PHARM10" }
+    ];
 
-        const STORAGE_KEY = 'able_cure_lab_voucher_v1';
+    window.onload = function() {
+        const randomIndex = Math.floor(Math.random() * vouchers.length);
+        const selected = vouchers[randomIndex];
 
-        /**
-         * Formats a date 30 days from a given timestamp
-         */
-        function getFormattedExpiryDate(issuedTimestamp) {
-            const date = new Date(issuedTimestamp);
-            date.setDate(date.getDate() + 30);
-            return date.toLocaleDateString('en-IN', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric'
-            });
-        }
+        document.getElementById('offerDisplay').innerText = selected.offer;
+        document.getElementById('codeDisplay').innerText = selected.code;
+    };
+</script>
 
-        /**
-         * Generates a random 4-digit serial ID for voucher authenticity
-         */
-        function generateSerialId() {
-            const num = Math.floor(1000 + Math.random() * 9000);
-            return `#ACL-${num}`;
-        }
-
-        /**
-         * Displays the revealed voucher details in the DOM
-         */
-        function renderVoucher(voucherData) {
-            document.getElementById('unclaimedState').classList.add('hidden');
-            document.getElementById('revealedState').classList.remove('hidden');
-            document.getElementById('codeSection').classList.remove('hidden');
-
-            document.getElementById('offerTitle').textContent = voucherData.offer;
-            document.getElementById('promoCodeText').textContent = voucherData.code;
-            document.getElementById('voucherSerial').textContent = `ID: ${voucherData.serial}`;
-            document.getElementById('expiryDateText').textContent = getFormattedExpiryDate(voucherData.issuedAt);
-        }
-
-        /**
-         * Claims a random offer, persists it in localStorage, and reveals it
-         */
-        function claimVoucher() {
-            try {
-                const randomIndex = Math.floor(Math.random() * OFFERS.length);
-                const selected = OFFERS[randomIndex];
-
-                const voucherData = {
-                    offer: selected.offer,
-                    code: selected.code,
-                    serial: generateSerialId(),
-                    issuedAt: Date.now()
-                };
-
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(voucherData));
-                renderVoucher(voucherData);
-            } catch (error) {
-                // Fallback if localStorage is blocked in private browsing
-                const fallback = OFFERS[Math.floor(Math.random() * OFFERS.length)];
-                renderVoucher({
-                    offer: fallback.offer,
-                    code: fallback.code,
-                    serial: generateSerialId(),
-                    issuedAt: Date.now()
-                });
-            }
-        }
-
-        /**
-         * Copies the promo code using execCommand (reliable inside iframes & mobile browsers)
-         */
-        function copyPromoCode() {
-            const codeText = document.getElementById('promoCodeText').textContent.trim();
-            const tempInput = document.createElement('textarea');
-            tempInput.value = codeText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            
-            try {
-                document.execCommand('copy');
-                
-                // Update button UI temporarily
-                const copyBtn = document.getElementById('copyBtn');
-                const copyLabel = document.getElementById('copyBtnLabel');
-                const copyIcon = document.getElementById('copyIcon');
-                
-                copyBtn.classList.remove('bg-brand-50', 'text-brand-700');
-                copyBtn.classList.add('bg-emerald-600', 'text-white');
-                copyLabel.textContent = 'Copied!';
-                copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>';
-                
-                showToast(`Promo code "${codeText}" copied!`);
-
-                setTimeout(() => {
-                    copyBtn.classList.add('bg-brand-50', 'text-brand-700');
-                    copyBtn.classList.remove('bg-emerald-600', 'text-white');
-                    copyLabel.textContent = 'Copy';
-                    copyIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>';
-                }, 2200);
-            } catch (err) {
-                showToast('Unable to copy automatically. Please select the code.');
-            } finally {
-                document.body.removeChild(tempInput);
-            }
-        }
-
-        /**
-         * Opens WhatsApp with pre-filled voucher details so the patient can message it to themselves
-         */
-        function shareOnWhatsApp() {
-            const offer = document.getElementById('offerTitle').textContent.trim();
-            const code = document.getElementById('promoCodeText').textContent.trim();
-            const serial = document.getElementById('voucherSerial').textContent.trim();
-            const expiry = document.getElementById('expiryDateText').textContent.trim();
-
-            const message = `*ABLE CURE LAB - GIFT VOUCHER*\n\n` +
-                            `🎁 *Offer:* ${offer}\n` +
-                            `🏷️ *Promo Code:* ${code}\n` +
-                            `🆔 *Voucher ${serial}*\n` +
-                            `📅 *Valid Until:* ${expiry}\n\n` +
-                            `📍 Mamanippadi Junction, Alamcode, Changaramkulam`;
-
-            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-        }
-
-        /**
-         * Shows a subtle floating toast notification
-         */
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 2400);
-        }
-
-        /**
-         * Resets localStorage for testing/demo purposes
-         */
-        function resetDemo() {
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-            } catch (e) {}
-            
-            document.getElementById('revealedState').classList.add('hidden');
-            document.getElementById('codeSection').classList.add('hidden');
-            document.getElementById('unclaimedState').classList.remove('hidden');
-            showToast('Demo reset! Tap to reveal a new offer.');
-        }
-
-        /**
-         * On page load, check if the user already claimed a voucher
-         */
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (parsed && parsed.offer && parsed.code) {
-                        renderVoucher(parsed);
-                    }
-                }
-            } catch (e) {
-                console.warn('Could not read saved voucher state:', e);
-            }
-        });
-    </script>
 </body>
 </html>
